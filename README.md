@@ -1,33 +1,65 @@
+<div align="center">
+
 # 🎥 AgentReplay 🔄
+
+<pre>
+     ⏮️   🎬   ⏭️
+    ____________
+   |  [ CLAP ]  |
+   |  REPLAY    |
+   |  SESSION   |
+   |____________|
+       |  |
+      REWIND → PLAY → INVESTIGATE
+</pre>
+
+**Replay failed coding-agent sessions to reproduce bugs and investigate failures.**
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![MIT License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Status](https://img.shields.io/badge/Status-Alpha-yellow.svg)
 
-Replay failed coding-agent sessions to reproduce bugs and investigate failures.
+</div>
 
 ---
 
-## What it does
+## 🎯 You know the problem.
+
+The agent wrote a script, edited three files, ran two shell commands — and then it failed. You ask "what went wrong?" and all you have is a final error message. AgentReplay is the rewind button for agent failures. Record every tool call, file change, decision, LLM call, and error into a session log. When something breaks, replay the events in order and find exactly where things went wrong.
+
+---
+
+## 📊 Numbers
+
+- **5 event types** — tool_call, file_change, decision, error, llm_call
+- **3 CLI commands** — record, replay, investigate
+- **2 core classes** — SessionRecorder and SessionReplayer
+- **1 format** — JSON session logs
+
+---
+
+## ✨ What it does
 
 AgentReplay captures the full trace of a coding agent's work — tool calls, file changes, decisions, LLM calls, and errors — into a session log. When a session fails, you can replay the recorded events in order, pinpoint exactly where things went wrong, and investigate the surrounding context to reproduce the bug.
 
 ---
 
-## Features
+## 🚀 Features
 
-- 🎬 **Record sessions** — capture tool calls, file changes, decisions, LLM calls, and errors
-- 💾 **Save & load** — serialize sessions to JSON and load them back
-- ⏩ **Replay** — iterate events in order, optionally filtered by event type
-- 🎯 **Replay to point** — replay events up to a specific event ID
-- 🔍 **Failure detection** — find all error events in a session
-- 🕵️ **Investigate** — show error events with surrounding context via the CLI
-- 🧱 **Simple API** — `SessionRecorder` and `SessionReplayer` classes
-- 🖥️ **CLI** — `record`, `replay`, and `investigate` subcommands
+| Feature | What it gives you |
+|---------|-------------------|
+| 🎬 **Record sessions** | Capture tool calls, file changes, decisions, LLM calls, and errors |
+| 💾 **Save & load** | Serialize sessions to JSON and load them back |
+| ⏩ **Replay** | Iterate events in order, optionally filtered by event type |
+| 🎯 **Replay to point** | Replay events up to a specific event ID |
+| 🔍 **Failure detection** | Find all error events in a session |
+| 🕵️ **Investigate** | Show error events with surrounding context via the CLI |
+| 🧱 **Simple API** | `SessionRecorder` and `SessionReplayer` classes |
+| 🖥️ **CLI** | `record`, `replay`, and `investigate` subcommands |
 
 ---
 
-## Installation
+## 🛠 Installation
 
 ```bash
 git clone https://github.com/yasirusman85/AgentReplay.git
@@ -37,7 +69,7 @@ pip install -r requirements.txt
 
 ---
 
-## Quick start
+## ⚡ Quick start
 
 ```python
 from agentreplay.recorder import SessionRecorder
@@ -75,7 +107,7 @@ python -m agentreplay.cli investigate session.json
 
 ---
 
-## Example session JSON structure
+## 📋 Example session JSON structure
 
 ```json
 {
@@ -99,7 +131,7 @@ python -m agentreplay.cli investigate session.json
 
 ---
 
-## Flow
+## 🔀 Flow
 
 ```mermaid
 flowchart LR
@@ -112,7 +144,7 @@ flowchart LR
 
 ---
 
-## CLI examples
+## 💻 CLI examples
 
 | Command | Description |
 |---------|-------------|
@@ -122,7 +154,7 @@ flowchart LR
 
 ---
 
-## API reference
+## 📖 API reference
 
 | Class | Method | Description |
 |-------|--------|-------------|
@@ -138,7 +170,7 @@ flowchart LR
 
 ---
 
-## Roadmap
+## 🗺 Roadmap
 
 - [x] Session recording and JSON serialization
 - [x] Replay with event-type filtering
@@ -150,7 +182,7 @@ flowchart LR
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
 Contributions are welcome! Open an issue or submit a pull request.
 
@@ -162,7 +194,20 @@ Contributions are welcome! Open an issue or submit a pull request.
 
 ---
 
-## License
+## ❓ FAQ
+
+**What event types are recorded?**
+`tool_call`, `file_change`, `decision`, `error`, and `llm_call`.
+
+**Can I replay only part of a session?**
+Yes — use `replay_to_point(session, up_to_event_id)` to replay up to a specific event.
+
+**What format are sessions stored in?**
+JSON — easy to version control, diff, and share.
+
+---
+
+## 📄 License
 
 MIT License
 
